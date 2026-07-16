@@ -1,8 +1,10 @@
-# ticket-loop
+# Skills collection
 
-Packaging and distribution of the ticket-loop skill. The loop's own domain language (Ticket, Blocker, Frontier, Gate, …) is defined in [skills/ticket-loop/SKILL.md](skills/ticket-loop/SKILL.md); this glossary covers the terms around it.
+Packaging and distribution of Talgarr's personal agent skills. Each skill defines its own domain language in its `SKILL.md`; this glossary covers the shared packaging terms, plus per-skill terms that needed sharpening.
 
 ## Language
+
+### Packaging
 
 **Skill**:
 A reusable instruction set for a coding agent, defined by a `SKILL.md` file with `name` and `description` frontmatter.
@@ -14,6 +16,10 @@ _Avoid_: package, library
 
 **Install name**:
 The name a Skill is installed and addressed under; fixed by the Skill's directory name inside the Skill Repo.
+
+### ticket-loop
+
+Full vocabulary in [skills/ticket-loop/SKILL.md](skills/ticket-loop/SKILL.md); these two needed pinning down:
 
 **Session**:
 The role of an isolated worker executing one Ticket. A role, not a technology — any parallel-worker mechanism an agent offers can play it.

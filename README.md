@@ -1,8 +1,6 @@
-# ticket-loop skill
+# Talgarr's agent skills
 
-An [agent skill](https://skills.sh) that turns a coding agent into a **Supervisor**: it drives a dependency-ordered set of ticket files to completion by spawning one isolated worker **Session** per unblocked ticket in its own git worktree, gating each result, and merging passing work onto a shared integration branch until the whole graph is done.
-
-The skill is written agent-neutral — it names no specific agent or tool. Any agent with a mechanism for delegating a task to a parallel worker can run it.
+My personal collection of [agent skills](https://skills.sh) — reusable instruction sets for coding agents. Each skill lives under `skills/<name>/` and is written agent-neutral: no specific agent or tool is named, so any agent with the required capabilities can run it.
 
 ## Install
 
@@ -11,21 +9,17 @@ The skill is written agent-neutral — it names no specific agent or tool. Any a
 npx skills add /path/to/this/repo
 
 # Once published to GitHub
-npx skills add <owner>/<repo>
+npx skills add Talgarr/skills
+
+# A single skill only
+npx skills add Talgarr/skills --skill ticket-loop
 ```
 
-Then point your agent at an issues directory (e.g. `.scratch/<feature>/issues/`) and say "run the loop".
+## Skills
 
-## Ticket format
-
-Tickets are `NN-slug.md` files, each declaring:
-
-```markdown
-**Blocked by:** 01, 02   (or None)
-**Status:** ready-for-agent
-```
-
-See [skills/ticket-loop/SKILL.md](skills/ticket-loop/SKILL.md) for the full loop: Frontier computation, the Gate, merge-back, retries, stranding, and resume.
+| Skill | What it does |
+|---|---|
+| [ticket-loop](skills/ticket-loop/SKILL.md) | Turns the agent into a **Supervisor** that drives a dependency-ordered set of ticket files to completion: one isolated worker **Session** per unblocked ticket in its own git worktree, a Gate on every result, passing work merged onto a shared integration branch until the graph is done. |
 
 ## License
 
