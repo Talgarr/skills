@@ -5,8 +5,8 @@ My personal collection of [agent skills](https://skills.sh) — reusable instruc
 ## Install
 
 ```bash
-npx skills add mattpocock/skills   # companion skills these extend
-npx skills add Talgarr/skills
+bunx skills add mattpocock/skills   # companion skills these extend
+bunx skills add Talgarr/skills
 ```
 
 ## Skills
