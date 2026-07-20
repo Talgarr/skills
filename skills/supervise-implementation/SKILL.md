@@ -23,7 +23,7 @@ Tickets live in the repo's issue tracker - read `docs/agents/issue-tracker.md` a
 ## Setup (once)
 
 - Create an integration branch forked from the base branch, named by you to reflect the task. If a previous run left one, reuse it - that's a resume. Keep the main working copy on it.
-- Derive the verify command from the repo (CI workflows, Makefile, manifest scripts, `CLAUDE.md`/`AGENTS.md`): the build + lint + test invocation a maintainer would run before merging. Announce it.
+- Derive the verify command from the repo (CI workflows, Makefile, manifest scripts, `CLAUDE.md`/`AGENTS.md`): the build + lint + test invocation a maintainer would run before merging. Announce it. Validate it currently passes.
 - Worktrees always live in `.worktrees/` at the repo root; make sure it's gitignored.
 
 ## The loop
@@ -34,7 +34,8 @@ Tickets live in the repo's issue tracker - read `docs/agents/issue-tracker.md` a
    >
    > {ticket}
    >
-   > Commit your work on `{branch}` when done.
+   > Validate `{verify_command}` passes before committing. Commit your work on `{branch}` when done.
+
 3. **Gate, then merge - one finished Session at a time.** Never trust the Session's own report; check the worktree: at least one commit past the fork point, and the verify command exits zero in it. Pass: merge the branch into integration (a real conflict is a fail, don't resolve it), mark the ticket done, delete the worktree and branch. Fail: mark it failed and **keep** the worktree and branch for inspection. Failed is final - re-running the skill is the retry.
 4. After each merge, recompute the frontier and spawn the newly unblocked immediately.
 5. Stop when nothing is running and the frontier is empty. Report done / failed / stranded, with worktree and branch paths for every failure. The integration branch is the user's to review and merge - never commit to the base branch.
