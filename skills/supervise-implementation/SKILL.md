@@ -36,6 +36,6 @@ Tickets live in the repo's issue tracker - read `docs/agents/issue-tracker.md` a
    >
    > Validate `{verify_command}` passes before committing. Commit your work on `{branch}` when done.
 
-3. **Gate, then merge - one finished Session at a time.** Never trust the Session's own report; check the worktree: at least one commit past the fork point, and the verify command exits zero in it. Pass: merge the branch into integration (a real conflict is a fail, don't resolve it), mark the ticket done, delete the worktree and branch. Fail: mark it failed and **keep** the worktree and branch for inspection. Failed is final - re-running the skill is the retry.
+3. **Gate, then merge - one finished Session at a time.** Never trust the Session's own report; check the worktree: at least one commit past the fork point, and the verify command exits zero in it. Pass: merge the branch into integration, mark the ticket done, delete the worktree and branch. If a merge conflict happens, launch a sub-agent Session into it's own worktree with the merge conflict and the two ticket to resolve the conflict. Fail: mark it failed and **keep** the worktree and branch for inspection. Failed is final - re-running the skill is the retry.
 4. After each merge, recompute the frontier and spawn the newly unblocked immediately.
 5. Stop when nothing is running and the frontier is empty. Report done / failed / stranded, with worktree and branch paths for every failure. The integration branch is the user's to review and merge - never commit to the base branch.
