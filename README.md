@@ -14,3 +14,15 @@ bunx skills add Talgarr/skills
 | Skill | What it does |
 |---|---|
 | [supervise-implementation](skills/supervise-implementation/SKILL.md) | Turns the agent into a **Supervisor** that drives a dependency-ordered set of Tickets (from `/to-tickets` — local files or GitHub/GitLab issues) to completion: one `/implement` **Session** per unblocked Ticket in its own git worktree, a Gate on every result, passing work merged onto a shared integration branch until the graph is done. |
+
+## Agents global
+
+`~/.agents/AGENTS.md`
+
+```
+- When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
+```
+
+```bash
+ln -s ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
+```
