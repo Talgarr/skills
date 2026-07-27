@@ -13,6 +13,7 @@ bunx skills add Talgarr/skills
 
 | Skill | What it does |
 |---|---|
+| [gitea-contributor-workflow](skills/gitea-contributor-workflow/SKILL.md) | Holds the contributor boundary for Gitea bot accounts: verifies project-scoped access, publishes changes through task branches and pull requests, and leaves administration, approval, and merge authority to humans. |
 | [supervise-implementation](skills/supervise-implementation/SKILL.md) | Turns the agent into a **Supervisor** that drives a dependency-ordered set of Tickets (from `/to-tickets` — local files or GitHub/GitLab issues) to completion: one `/implement` **Session** per unblocked Ticket in its own git worktree, a Gate on every result, passing work merged onto a shared integration branch until the graph is done. |
 
 ## Agents global
